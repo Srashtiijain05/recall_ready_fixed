@@ -12,7 +12,7 @@
 
 export interface PromptContext {
   /** Chunks retrieved from vector search, already reranked */
-  chunks: Array<{ id: string; content: string; similarity: number }>;
+  chunks: Array<{ id?: string; content: string; similarity: number }>;
   /** The user's original question */
   userQuery: string;
   /** Previous turns in this conversation (most recent last) */

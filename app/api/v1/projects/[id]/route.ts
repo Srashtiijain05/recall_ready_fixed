@@ -61,7 +61,7 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
         });
     } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown error";
-        logAPIRequest(req, 500, Date.now() - startTime, userId, message);
+        logAPIRequest(req, 500, Date.now() - startTime, userId ?? undefined, message);
         return errorResponse("INTERNAL_ERROR", message, 500);
     }
 }
@@ -115,7 +115,7 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
         });
     } catch (error) {
         const message = error instanceof Error ? error.message : "Unknown error";
-        logAPIRequest(req, 500, Date.now() - startTime, userId, message);
+        logAPIRequest(req, 500, Date.now() - startTime, userId ?? undefined, message);
         return errorResponse("INTERNAL_ERROR", message, 500);
     }
 }
